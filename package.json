@@ -1,0 +1,31 @@
+{
+  "name": "ohlc-js",
+  "version": "0.1.0",
+  "description": "TypeScript/JavaScript client for the OHLC.io stock market data API (15-minute delayed quotes, EOD bars, fundamentals, filings and news)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "author": "OHLC.io <support@ohlc.io>",
+  "homepage": "https://ohlc.io",
+  "repository": { "type": "git", "url": "git+https://github.com/ohlc-io/ohlc-js.git" },
+  "bugs": { "url": "https://github.com/ohlc-io/ohlc-js/issues" },
+  "keywords": ["ohlc", "stocks", "market-data", "finance", "api", "eod", "typescript"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test test/*.test.mjs",
+    "prepack": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "typescript": "^5"
+  }
+}
