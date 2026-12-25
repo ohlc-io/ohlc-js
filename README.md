@@ -13,18 +13,17 @@ TypeScript/JavaScript client for the [OHLC.io](https://ohlc.io) stock market dat
 
 ## Install
 
-```sh
-npm install "github:ohlc-io/ohlc-js"
-```
+This repository provides `ohlc-js`. The examples below import `OHLC` from `ohlc-js` and call `api.dailyBars()`. If you installed the [JavaScript SDK from OHLC.io](https://ohlc.io/developers#sdks), use `@ohlc/io` and `api.daily()` instead.
 
-The package builds itself on install (`prepack` runs `tsc`). From a local checkout:
+From your Node.js project directory, clone the client into a sibling folder, build a package and install it.
 
 ```sh
-git clone https://github.com/ohlc-io/ohlc-js.git
-cd ohlc-js
-npm install
-npm run build
+git clone https://github.com/ohlc-io/ohlc-js.git ../ohlc-js
+(cd ../ohlc-js && npm install && npm pack)
+npm install ../ohlc-js/ohlc-js-0.1.0.tgz
 ```
+
+`npm pack` runs the TypeScript build and includes `dist/index.js` in the archive. If the package version changes, use the filename printed by `npm pack`.
 
 ## Authentication
 
@@ -57,7 +56,7 @@ const quotes = await api.quotes({ symbols: ["XNAS:AAPL", "XNAS:MSFT"] });
 console.log(quotes.data);
 
 // Dividend history
-const dividends = await api.dividends({ symbols: "XNAS:JNJ", order: "desc", limit: 10 });
+const dividends = await api.dividends({ symbols: "XNYS:JNJ", order: "desc", limit: 10 });
 
 // Annual income statements
 const income = await api.financialStatements({ symbols: "XNAS:AAPL", statement: "income", period: "annual" });
